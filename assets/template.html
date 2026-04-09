@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    position: relative;
+  }
+
+  /* Fondo difuminado */
+  #bg {
+    position: absolute;
+    inset: 0;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px) brightness(0.55) saturate(1.3);
+    transform: scale(1.08);
+  }
+
+  /* Overlay de color sutil */
+  #overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-color);
+    opacity: 0.35;
+  }
+
+  /* Tarjeta */
+  #card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 860px;
+    background: white;
+    border-radius: 18px;
+    border: 4px solid #111;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  /* Header */
+  #header {
+    background: #f6f7f8;
+    padding: 16px 24px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid #222;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  #avatar-placeholder {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid #222;
+    background: #ccc;
+    flex-shrink: 0;
+  }
+
+  #channel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  #handle-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #handle {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  #checkmark {
+    color: #1d9bf0;
+    font-size: 22px;
+  }
+
+  #emojis {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  #views {
+    font-size: 18px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  #views span.icon { font-size: 16px; }
+
+  /* Cuerpo */
+  #body {
+    padding: 22px 30px 16px;
+    background: white;
+  }
+
+  #text {
+    font-size: var(--font-size, 42px);
+    font-weight: 900;
+    color: #111;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* Footer */
+  #footer {
+    padding: 10px 24px 14px;
+    border-top: 1px solid #e8e8e8;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: white;
+  }
+
+  .reaction {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 19px;
+    color: #666;
+  }
+
+  .reaction .icon { font-size: 22px; }
+  .reaction.heart .icon { color: #e0245e; }
+  .reaction.thumb .icon { color: #1d9bf0; }
+  .reaction.comment .icon { color: #888; }
+</style>
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="overlay"></div>
+
+  <div id="card">
+    <div id="header">
+      <img id="avatar" src="{{AVATAR_SRC}}" onerror="this.style.display='none'; document.getElementById('avatar-placeholder').style.display='block'">
+      <div id="avatar-placeholder" style="display:none"></div>
+      <div id="channel-info">
+        <div id="handle-row">
+          <span id="handle">{{CHANNEL_HANDLE}}</span>
+          <span id="checkmark">✓</span>
+        </div>
+        <div id="emojis">🔥💀🔥🔥💀</div>
+        <div id="views"><span class="icon">👁</span> 999,999</div>
+      </div>
+    </div>
+
+    <div id="body">
+      <div id="text">{{BODY_TEXT}}</div>
+    </div>
+
+    <div id="footer">
+      <div class="reaction heart">
+        <span class="icon">♥</span>
+        <span>999+</span>
+      </div>
+      <div class="reaction comment">
+        <span class="icon">💬</span>
+        <span>999+</span>
+      </div>
+      <div class="reaction thumb">
+        <span class="icon">👍</span>
+        <span>999+</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ajustar tamaño de fuente según largo del texto
+    const text = document.getElementById('text');
+    const len  = text.textContent.length;
+    let size   = len < 60 ? 52 : len < 100 ? 44 : len < 160 ? 36 : 30;
+    text.style.fontSize = size + 'px';
+
+    // Aplicar fondo
+    const bg = document.getElementById('bg');
+    bg.style.backgroundImage = "url('{{BG_IMAGE}}')";
+  </script>
+</body>
+</html>

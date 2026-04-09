@@ -1,0 +1,40 @@
+# ─── Credenciales y tokens ────────────────────────────────────────────────────
+client_secrets.json
+token.json
+.env
+
+# ─── Archivos generados ───────────────────────────────────────────────────────
+output/
+*.mp3
+*.mp4
+*.srt
+*.txt
+*.png
+*.jpg
+
+# ─── Gameplay (son archivos grandes, cada quien pone los suyos) ───────────────
+gameplay/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# ─── Logs y temporales ────────────────────────────────────────────────────────
+*.log
+*.tmp
+_tmp_*
+
+# ─── Base de datos de referencias ────────────────────────────────────────────
+*.db
+
+# ─── IDEs ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.code-workspace
+
+# ─── macOS ────────────────────────────────────────────────────────────────────
+.DS_Store
